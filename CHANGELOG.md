@@ -16,6 +16,10 @@ New features:
 * added `File::$isStrict` (`true` by default), with `makeStrict()` and `removeStrict()`
 * added `iterable`, `object`, `false`, `void`, `self`, `static` and `parent` to the non object types in `Type`
 
+Also:
+
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
+
 ## 3.0.2: Dockerised dev environment
 
 * setup Github Actions

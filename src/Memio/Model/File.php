@@ -20,6 +20,7 @@ use Memio\Model\Phpdoc\LicensePhpdoc;
  */
 class File
 {
+    public bool $isStrict = true;
     public ?LicensePhpdoc $licensePhpdoc = null;
     public array $fullyQualifiedNames = [];
     public ?Structure $structure = null;
@@ -29,6 +30,26 @@ class File
      */
     public function __construct(public string $filename)
     {
+    }
+
+    /**
+     * @api
+     */
+    public function makeStrict(): self
+    {
+        $this->isStrict = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeStrict(): self
+    {
+        $this->isStrict = false;
+
+        return $this;
     }
 
     /**

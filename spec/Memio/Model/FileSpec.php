@@ -34,6 +34,17 @@ class FileSpec extends ObjectBehavior
         $this->filename->shouldBe(self::FILENAME);
     }
 
+    function it_has_strict_types_by_default(): void
+    {
+        $this->isStrict->shouldBe(true);
+
+        $this->removeStrict();
+        $this->isStrict->shouldBe(false);
+
+        $this->makeStrict();
+        $this->isStrict->shouldBe(true);
+    }
+
     function it_can_have_license_phpdoc(LicensePhpdoc $licensePhpdoc): void
     {
         $this->licensePhpdoc->shouldBe(null);

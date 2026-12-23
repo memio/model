@@ -254,4 +254,67 @@ class TypeSpec extends ObjectBehavior
         $this->isUnionType->shouldBe(true);
         $this->types[0]->isObject->shouldBe(true);
     }
+
+    function it_does_not_mistake_iterable_for_an_object(): void
+    {
+        $this->beConstructedWith('iterable');
+
+        $this->getName()->shouldBe('iterable');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_does_not_mistake_object_for_an_object(): void
+    {
+        $this->beConstructedWith('object');
+
+        $this->getName()->shouldBe('object');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_does_not_mistake_false_for_an_object(): void
+    {
+        $this->beConstructedWith('false');
+
+        $this->getName()->shouldBe('false');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_does_not_mistake_void_for_an_object(): void
+    {
+        $this->beConstructedWith('void');
+
+        $this->getName()->shouldBe('void');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_does_not_mistake_self_for_an_object(): void
+    {
+        $this->beConstructedWith('self');
+
+        $this->getName()->shouldBe('self');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_does_not_mistake_static_for_an_object(): void
+    {
+        $this->beConstructedWith('static');
+
+        $this->getName()->shouldBe('static');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_does_not_mistake_parent_for_an_object(): void
+    {
+        $this->beConstructedWith('parent');
+
+        $this->getName()->shouldBe('parent');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
 }

@@ -13,6 +13,8 @@ New features:
 * added support for class property types
 * added constructor property promotion support (visibility on `Argument`)
 * added support for nullable typehints
+* added `File::$isStrict` (`true` by default), with `makeStrict()` and `removeStrict()`
+* added `iterable`, `object`, `false`, `void`, `self`, `static` and `parent` to the non object types in `Type`
 
 ## 3.0.2: Dockerised dev environment
 

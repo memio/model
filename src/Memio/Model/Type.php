@@ -34,6 +34,13 @@ class Type
         'array',
         'null',
         'mixed',
+        'iterable',
+        'object',
+        'false',
+        'void',
+        'self',
+        'static',
+        'parent',
     ];
     public const HAS_TYPE_HINT = [
         'array',
@@ -43,6 +50,13 @@ class Type
         'int',
         'string',
         'mixed',
+        'iterable',
+        'object',
+        'false',
+        'void',
+        'self',
+        'static',
+        'parent',
     ];
 
     public string $name;

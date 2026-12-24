@@ -45,6 +45,16 @@ class ConstantSpec extends ObjectBehavior
         $this->attributes->shouldBe([]);
     }
 
+    function it_can_have_a_type(): void
+    {
+        $this->type->shouldBe(null);
+        $this->setType('?string');
+        $this->type->getName()->shouldBe('string');
+        $this->type->isNullable()->shouldBe(true);
+        $this->removeType();
+        $this->type->shouldBe(null);
+    }
+
     function it_can_be_final(): void
     {
         $this->isFinal->shouldBe(false);

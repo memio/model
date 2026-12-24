@@ -26,6 +26,7 @@ class Objekt implements Structure
     public ?StructurePhpdoc $structurePhpdoc = null;
     public bool $isAbstract = false;
     public bool $isFinal = false;
+    public bool $isReadonly = false;
     public ?Objekt $parent = null;
     public array $contracts = [];
     public array $attributes = [];
@@ -102,6 +103,26 @@ class Objekt implements Structure
     public function removeFinal(): self
     {
         $this->isFinal = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeReadonly(): self
+    {
+        $this->isReadonly = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeReadonly(): self
+    {
+        $this->isReadonly = false;
 
         return $this;
     }

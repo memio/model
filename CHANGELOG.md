@@ -1,8 +1,8 @@
 # CHANGELOG
 
-## 4.0.0: PHP 8.1 requirement
+## 4.0.0: PHP 8.2 requirement
 
-Dropped support for PHP <8.1
+Dropped support for PHP <8.2
 
 New features:
 
@@ -21,11 +21,16 @@ New features:
 * added visibility and `final` support to `Constant`
 * added intersection type support in `Type` (e.g. `Countable&Iterator`)
 * added `never` to the non object types in `Type`
+* added `readonly` support to `Objekt` (PHP 8.2)
+* added type support to `Constant` (PHP 8.3)
+* added unions of intersection types in `Type`, e.g. `(Countable&Iterator)|null` (PHP 8.2)
+* added `true` to the non object types in `Type`
+* `null` now has a type hint (PHP 8.2)
 
 Also:
 
 * upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
-* allowed phpspec 8
+* upgraded phpspec to v8
 
 ## 3.0.2: Dockerised dev environment
 

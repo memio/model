@@ -21,6 +21,7 @@ class Constant
     public array $attributes = [];
     public bool $isFinal = false;
     public string $visibility = '';
+    public ?Type $type = null;
 
     /**
      * @api
@@ -47,6 +48,24 @@ class Constant
     public function removeAttributes(): void
     {
         $this->attributes = [];
+    }
+
+    /**
+     * @api
+     */
+    public function setType(string $type): self
+    {
+        $this->type = new Type($type);
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeType(): void
+    {
+        $this->type = null;
     }
 
     /**

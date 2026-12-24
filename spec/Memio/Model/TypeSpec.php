@@ -341,4 +341,36 @@ class TypeSpec extends ObjectBehavior
         $this->types[0]->getName()->shouldBe('Countable');
         $this->types[1]->getName()->shouldBe('Vendor\Project\MyInterface');
     }
+
+    function it_can_be_a_union_of_intersection_types(): void
+    {
+        $this->beConstructedWith('(Countable&Vendor\Project\MyInterface)|integer|null');
+
+        $this->getName()->shouldBe('(Countable&Vendor\Project\MyInterface)|int|null');
+        $this->isUnionType->shouldBe(true);
+        $this->isIntersectionType->shouldBe(false);
+        $this->isObject()->shouldBe(false);
+        $this->isNullable()->shouldBe(true);
+        $this->types->shouldHaveCount(3);
+        $this->types[0]->getName()->shouldBe('Countable&Vendor\Project\MyInterface');
+        $this->types[0]->isIntersectionType->shouldBe(true);
+        $this->types[0]->types->shouldHaveCount(2);
+        $this->types[1]->getName()->shouldBe('int');
+    }
+
+    function it_can_be_true(): void
+    {
+        $this->beConstructedWith('true');
+
+        $this->getName()->shouldBe('true');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_can_have_a_type_hint_if_it_is_null(): void
+    {
+        $this->beConstructedWith('null');
+
+        $this->hasTypeHint()->shouldBe(true);
+    }
 }

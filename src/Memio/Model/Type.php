@@ -37,6 +37,7 @@ class Type
         'iterable',
         'object',
         'false',
+        'true',
         'void',
         'never',
         'self',
@@ -53,7 +54,9 @@ class Type
         'mixed',
         'iterable',
         'object',
+        'null',
         'false',
+        'true',
         'void',
         'never',
         'self',
@@ -79,6 +82,10 @@ class Type
         if ($this->isNullable) {
             $name = substr($name, 1);
         }
+        // In a union, intersections are between parentheses, e.g. `(Countable&Iterator)|null`
+        if (str_starts_with($name, '(') && str_ends_with($name, ')') && !str_contains($name, '|')) {
+            $name = substr($name, 1, -1);
+        }
         if (str_contains($name, '|')) {
             $this->isUnionType = true;
             $this->hasTypeHint = true;
@@ -88,7 +95,7 @@ class Type
             foreach ($parts as $part) {
                 $type = new self($part);
                 $this->types[] = $type;
-                $normalizedParts[] = $type->name;
+                $normalizedParts[] = $type->isIntersectionType ? '('.$type->name.')' : $type->name;
                 if ('null' === $type->name) {
                     $this->isNullable = true;
                 }

@@ -78,6 +78,15 @@ class ObjektSpec extends ObjectBehavior
         $this->isFinal->shouldBe(false);
     }
 
+    function it_can_be_readonly(): void
+    {
+        $this->isReadonly->shouldBe(false);
+        $this->makeReadonly();
+        $this->isReadonly->shouldBe(true);
+        $this->removeReadonly();
+        $this->isReadonly->shouldBe(false);
+    }
+
     function it_can_have_a_parent(Objekt $parent): void
     {
         $this->hasParent()->shouldBe(false);

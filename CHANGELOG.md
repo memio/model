@@ -1,12 +1,44 @@
 # CHANGELOG
 
+## 4.0.0: PHP 8.2 requirement
+
+Dropped support for PHP <8.2
+
+New features:
+
+* added `Attribute` model (PHP 8.0 attributes)
+* added attributes support to `Objekt`, `Contract`, `Method`, `Property`, `Argument` and `Constant`
+* added union type support in `Type` (e.g. `string|int`, `DateTime|null`)
+* added `mixed` type hint support in `Type`
+* added support for class property types
+* added constructor property promotion support (visibility on `Argument`)
+* added support for nullable typehints
+* added `File::$isStrict` (`true` by default), with `makeStrict()` and `removeStrict()`
+* added `iterable`, `object`, `false`, `void`, `self`, `static` and `parent` to the non object types in `Type`
+* added `Enum` and `EnumCase` models (PHP 8.1 enums)
+* added `readonly` support to `Property` and `Argument`
+* added `Argument::isPromoted()`
+* added visibility and `final` support to `Constant`
+* added intersection type support in `Type` (e.g. `Countable&Iterator`)
+* added `never` to the non object types in `Type`
+* added `readonly` support to `Objekt` (PHP 8.2)
+* added type support to `Constant` (PHP 8.3)
+* added unions of intersection types in `Type`, e.g. `(Countable&Iterator)|null` (PHP 8.2)
+* added `true` to the non object types in `Type`
+* `null` now has a type hint (PHP 8.2)
+
+Also:
+
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
+* upgraded phpspec to v8
+
 ## 3.0.2: Dockerised dev environment
 
 * setup Github Actions
 * changed tooling from scripts to Makefile
-* installed phpstan as a dev depdendency
-* installed swiss-knife as a dev depdendency
-* installed rector as a dev depdendency
+* installed phpstan as a dev dependency
+* installed swiss-knife as a dev dependency
+* installed rector as a dev dependency
 * upgraded PHP CS fixer to v2.19.3
 * dockerized for local development
 
@@ -41,7 +73,7 @@ Normalization from float to double, thanks to @ItsKelsBoys
 
 Added support for PHP 7.2, thanks to @roukmoute
 
-BC break: Object has be renamed to Objekt, has it is a reserved keyword.
+BC break: Object has been renamed to Objekt, has it is a reserved keyword.
 
 ## 2.0.0: PHP 7 and Return type hints
 

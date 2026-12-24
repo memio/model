@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/model package.
  *
@@ -16,15 +18,113 @@ namespace Memio\Model;
  */
 class Constant
 {
-    public $name;
-    public $value;
+    public array $attributes = [];
+    public bool $isFinal = false;
+    public string $visibility = '';
+    public ?Type $type = null;
 
     /**
      * @api
      */
-    public function __construct(string $name, string $value)
+    public function __construct(
+        public string $name,
+        public string $value,
+    ) {
+    }
+
+    /**
+     * @api
+     */
+    public function addAttribute(Attribute $attribute): self
     {
-        $this->name = $name;
-        $this->value = $value;
+        $this->attributes[] = $attribute;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeAttributes(): void
+    {
+        $this->attributes = [];
+    }
+
+    /**
+     * @api
+     */
+    public function setType(string $type): self
+    {
+        $this->type = new Type($type);
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeType(): void
+    {
+        $this->type = null;
+    }
+
+    /**
+     * @api
+     */
+    public function makeFinal(): self
+    {
+        $this->isFinal = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeFinal(): self
+    {
+        $this->isFinal = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePublic(): self
+    {
+        $this->visibility = 'public';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeProtected(): self
+    {
+        $this->visibility = 'protected';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePrivate(): self
+    {
+        $this->visibility = 'private';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeVisibility(): self
+    {
+        $this->visibility = '';
+
+        return $this;
     }
 }

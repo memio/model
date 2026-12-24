@@ -38,6 +38,7 @@ class Type
         'object',
         'false',
         'void',
+        'never',
         'self',
         'static',
         'parent',
@@ -54,6 +55,7 @@ class Type
         'object',
         'false',
         'void',
+        'never',
         'self',
         'static',
         'parent',
@@ -64,6 +66,7 @@ class Type
     public bool $hasTypeHint;
     public bool $isNullable;
     public bool $isUnionType = false;
+    public bool $isIntersectionType = false;
     /** @var Type[] */
     public array $types = [];
 
@@ -91,6 +94,17 @@ class Type
                 }
             }
             $this->name = implode('|', $normalizedParts);
+
+            return;
+        }
+        if (str_contains($name, '&')) {
+            $this->isIntersectionType = true;
+            $this->hasTypeHint = true;
+            $this->isObject = false;
+            foreach (explode('&', $name) as $part) {
+                $this->types[] = new self($part);
+            }
+            $this->name = $name;
 
             return;
         }

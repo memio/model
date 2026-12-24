@@ -317,4 +317,28 @@ class TypeSpec extends ObjectBehavior
         $this->isObject()->shouldBe(false);
         $this->hasTypeHint()->shouldBe(true);
     }
+
+    function it_can_be_never(): void
+    {
+        $this->beConstructedWith('never');
+
+        $this->getName()->shouldBe('never');
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+    }
+
+    function it_can_be_an_intersection_type(): void
+    {
+        $this->beConstructedWith('Countable&Vendor\Project\MyInterface');
+
+        $this->getName()->shouldBe('Countable&Vendor\Project\MyInterface');
+        $this->isIntersectionType->shouldBe(true);
+        $this->isUnionType->shouldBe(false);
+        $this->isObject()->shouldBe(false);
+        $this->hasTypeHint()->shouldBe(true);
+        $this->isNullable()->shouldBe(false);
+        $this->types->shouldHaveCount(2);
+        $this->types[0]->getName()->shouldBe('Countable');
+        $this->types[1]->getName()->shouldBe('Vendor\Project\MyInterface');
+    }
 }

@@ -89,4 +89,13 @@ class PropertySpec extends ObjectBehavior
         $this->removeAttributes();
         $this->attributes->shouldBe([]);
     }
+
+    function it_can_be_readonly(): void
+    {
+        $this->isReadonly->shouldBe(false);
+        $this->makeReadonly();
+        $this->isReadonly->shouldBe(true);
+        $this->removeReadonly();
+        $this->isReadonly->shouldBe(false);
+    }
 }

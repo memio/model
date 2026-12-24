@@ -44,4 +44,26 @@ class ConstantSpec extends ObjectBehavior
         $this->removeAttributes();
         $this->attributes->shouldBe([]);
     }
+
+    function it_can_be_final(): void
+    {
+        $this->isFinal->shouldBe(false);
+        $this->makeFinal();
+        $this->isFinal->shouldBe(true);
+        $this->removeFinal();
+        $this->isFinal->shouldBe(false);
+    }
+
+    function it_can_have_a_visibility(): void
+    {
+        $this->visibility->shouldBe('');
+        $this->makePublic();
+        $this->visibility->shouldBe('public');
+        $this->makeProtected();
+        $this->visibility->shouldBe('protected');
+        $this->makePrivate();
+        $this->visibility->shouldBe('private');
+        $this->removeVisibility();
+        $this->visibility->shouldBe('');
+    }
 }

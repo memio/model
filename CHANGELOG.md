@@ -1,8 +1,8 @@
 # CHANGELOG
 
-## 4.0.0: PHP 8.0 requirement
+## 4.0.0: PHP 8.1 requirement
 
-Dropped support for PHP <8.0
+Dropped support for PHP <8.1
 
 New features:
 
@@ -15,10 +15,17 @@ New features:
 * added support for nullable typehints
 * added `File::$isStrict` (`true` by default), with `makeStrict()` and `removeStrict()`
 * added `iterable`, `object`, `false`, `void`, `self`, `static` and `parent` to the non object types in `Type`
+* added `Enum` and `EnumCase` models (PHP 8.1 enums)
+* added `readonly` support to `Property` and `Argument`
+* added `Argument::isPromoted()`
+* added visibility and `final` support to `Constant`
+* added intersection type support in `Type` (e.g. `Countable&Iterator`)
+* added `never` to the non object types in `Type`
 
 Also:
 
 * upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
+* allowed phpspec 8
 
 ## 3.0.2: Dockerised dev environment
 

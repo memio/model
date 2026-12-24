@@ -24,6 +24,7 @@ class Property
     public ?Type $type = null;
     public ?PropertyPhpdoc $propertyPhpdoc = null;
     public bool $isStatic = false;
+    public bool $isReadonly = false;
     public string $visibility = 'private';
     public ?string $defaultValue = null;
 
@@ -134,6 +135,26 @@ class Property
     public function setDefaultValue(string $defaultValue): self
     {
         $this->defaultValue = $defaultValue;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeReadonly(): self
+    {
+        $this->isReadonly = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeReadonly(): self
+    {
+        $this->isReadonly = false;
 
         return $this;
     }

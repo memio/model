@@ -20,6 +20,7 @@ class Argument
 {
     public array $attributes = [];
     public string $visibility = '';
+    public bool $isReadonly = false;
     public Type $type;
     public ?string $defaultValue = null;
     public bool $isVariadic = false;
@@ -136,5 +137,33 @@ class Argument
         $this->visibility = '';
 
         return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeReadonly(): self
+    {
+        $this->isReadonly = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeReadonly(): self
+    {
+        $this->isReadonly = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function isPromoted(): bool
+    {
+        return '' !== $this->visibility || $this->isReadonly;
     }
 }

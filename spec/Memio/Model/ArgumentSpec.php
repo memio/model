@@ -80,4 +80,23 @@ class ArgumentSpec extends ObjectBehavior
         $this->removeVisibility();
         $this->visibility->shouldBe('');
     }
+
+    function it_can_be_readonly(): void
+    {
+        $this->isReadonly->shouldBe(false);
+        $this->makeReadonly();
+        $this->isReadonly->shouldBe(true);
+        $this->removeReadonly();
+        $this->isReadonly->shouldBe(false);
+    }
+
+    function it_is_promoted_if_it_has_a_visibility_or_is_readonly(): void
+    {
+        $this->isPromoted()->shouldBe(false);
+        $this->makePrivate();
+        $this->isPromoted()->shouldBe(true);
+        $this->removeVisibility();
+        $this->makeReadonly();
+        $this->isPromoted()->shouldBe(true);
+    }
 }

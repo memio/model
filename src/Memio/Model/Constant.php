@@ -19,6 +19,8 @@ namespace Memio\Model;
 class Constant
 {
     public array $attributes = [];
+    public bool $isFinal = false;
+    public string $visibility = '';
 
     /**
      * @api
@@ -45,5 +47,65 @@ class Constant
     public function removeAttributes(): void
     {
         $this->attributes = [];
+    }
+
+    /**
+     * @api
+     */
+    public function makeFinal(): self
+    {
+        $this->isFinal = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeFinal(): self
+    {
+        $this->isFinal = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePublic(): self
+    {
+        $this->visibility = 'public';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeProtected(): self
+    {
+        $this->visibility = 'protected';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePrivate(): self
+    {
+        $this->visibility = 'private';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeVisibility(): self
+    {
+        $this->visibility = '';
+
+        return $this;
     }
 }

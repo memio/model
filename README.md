@@ -11,7 +11,7 @@ method arguments and even PHPdoc) by constructing "Model" objects.
 Install it using [Composer](https://getcomposer.org/download):
 
 ```console
-composer require memio/model:^4.0
+composer require memio/model:^4.2
 ```
 
 ## Example

@@ -1,10 +1,8 @@
 # CHANGELOG
 
-## 4.0.0: PHP 8.0 requirement
+## 4.0.0: PHP 8.0 requirement, attributes, union types and constructor promotion
 
 Dropped support for PHP <8.0
-
-New features:
 
 * added `Attribute` model (PHP 8.0 attributes)
 * added attributes support to `Objekt`, `Contract`, `Method`, `Property`, `Argument` and `Constant`
@@ -15,9 +13,6 @@ New features:
 * added support for nullable typehints
 * added `File::$isStrict` (`true` by default), with `makeStrict()` and `removeStrict()`
 * added `iterable`, `object`, `false`, `void`, `self`, `static` and `parent` to the non object types in `Type`
-
-Also:
-
 * upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
 
 ## 3.0.2: Dockerised dev environment

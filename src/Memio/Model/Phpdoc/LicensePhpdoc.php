@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/model package.
  *
@@ -16,20 +18,13 @@ namespace Memio\Model\Phpdoc;
  */
 class LicensePhpdoc
 {
-    public $projectName;
-    public $authorName;
-    public $authorEmail;
-
     /**
      * @api
      */
     public function __construct(
-        string $projectName,
-        string $authorName,
-        string $authorEmail
+        public string $projectName,
+        public string $authorName,
+        public string $authorEmail,
     ) {
-        $this->projectName = $projectName;
-        $this->authorName = $authorName;
-        $this->authorEmail = $authorEmail;
     }
 }

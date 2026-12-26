@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/model package.
  *
@@ -16,18 +18,37 @@ namespace Memio\Model;
  */
 class Argument
 {
-    public $type;
-    public $name;
-    public $defaultValue;
-    public $isVariadic = false;
+    public array $attributes = [];
+    public string $visibility = '';
+    public bool $isReadonly = false;
+    public Type $type;
+    public ?string $defaultValue = null;
+    public bool $isVariadic = false;
 
     /**
      * @api
      */
-    public function __construct(string $type, string $name)
+    public function __construct(string $type, public string $name)
     {
         $this->type = new Type($type);
-        $this->name = $name;
+    }
+
+    /**
+     * @api
+     */
+    public function addAttribute(Attribute $attribute): self
+    {
+        $this->attributes[] = $attribute;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeAttributes(): void
+    {
+        $this->attributes = [];
     }
 
     /**
@@ -76,5 +97,73 @@ class Argument
         $this->isVariadic = false;
 
         return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePublic(): self
+    {
+        $this->visibility = 'public';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeProtected(): self
+    {
+        $this->visibility = 'protected';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePrivate(): self
+    {
+        $this->visibility = 'private';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeVisibility(): self
+    {
+        $this->visibility = '';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeReadonly(): self
+    {
+        $this->isReadonly = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeReadonly(): self
+    {
+        $this->isReadonly = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function isPromoted(): bool
+    {
+        return '' !== $this->visibility || $this->isReadonly;
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/model package.
  *
@@ -18,17 +20,36 @@ use Memio\Model\Phpdoc\LicensePhpdoc;
  */
 class File
 {
-    public $filename;
-    public $licensePhpdoc;
-    public $fullyQualifiedNames = [];
-    public $structure;
+    public bool $isStrict = true;
+    public ?LicensePhpdoc $licensePhpdoc = null;
+    public array $fullyQualifiedNames = [];
+    public ?Structure $structure = null;
 
     /**
      * @api
      */
-    public function __construct(string $filename)
+    public function __construct(public string $filename)
     {
-        $this->filename = $filename;
+    }
+
+    /**
+     * @api
+     */
+    public function makeStrict(): self
+    {
+        $this->isStrict = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeStrict(): self
+    {
+        $this->isStrict = false;
+
+        return $this;
     }
 
     /**

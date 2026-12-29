@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 4.4.0: PHP 8.4 requirement, property hooks, set visibility and final properties
+
+Dropped support for PHP <8.4
+
+* added `Hook`, and `addHook()` to `Property`
+* added `addProperty()` to `Contract`, for properties with hooks
+* added set visibility to `Property` and `Argument`, e.g. `makePrivateSet()`
+* added `makeFinal()` and `removeFinal()` to `Property`
+* upgraded dev tooling to PHP 8.4 rules
+
 ## 4.3.0: PHP 8.3 requirement, traits
 
 Dropped support for PHP <8.3

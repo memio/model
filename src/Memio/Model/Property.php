@@ -25,8 +25,12 @@ class Property
     public ?PropertyPhpdoc $propertyPhpdoc = null;
     public bool $isStatic = false;
     public bool $isReadonly = false;
+    public bool $isFinal = false;
     public string $visibility = 'private';
+    public string $setVisibility = '';
     public ?string $defaultValue = null;
+    /** @var Hook[] */
+    public array $hooks = [];
 
     /**
      * @api
@@ -155,6 +159,76 @@ class Property
     public function removeReadonly(): self
     {
         $this->isReadonly = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePublicSet(): self
+    {
+        $this->setVisibility = 'public';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeProtectedSet(): self
+    {
+        $this->setVisibility = 'protected';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePrivateSet(): self
+    {
+        $this->setVisibility = 'private';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeSetVisibility(): self
+    {
+        $this->setVisibility = '';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeFinal(): self
+    {
+        $this->isFinal = true;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeFinal(): self
+    {
+        $this->isFinal = false;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function addHook(Hook $hook): self
+    {
+        $this->hooks[] = $hook;
 
         return $this;
     }

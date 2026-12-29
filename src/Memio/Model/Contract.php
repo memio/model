@@ -27,6 +27,8 @@ class Contract implements Structure
     public array $attributes = [];
     public array $contracts = [];
     public array $constants = [];
+    /** @var Property[] */
+    public array $properties = [];
     public array $methods = [];
 
     /**
@@ -96,6 +98,16 @@ class Contract implements Structure
     public function addConstant(Constant $constant): self
     {
         $this->constants[] = $constant;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function addProperty(Property $property): self
+    {
+        $this->properties[] = $property;
 
         return $this;
     }

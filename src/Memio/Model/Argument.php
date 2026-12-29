@@ -20,6 +20,7 @@ class Argument
 {
     public array $attributes = [];
     public string $visibility = '';
+    public string $setVisibility = '';
     public bool $isReadonly = false;
     public Type $type;
     public ?string $defaultValue = null;
@@ -162,8 +163,48 @@ class Argument
     /**
      * @api
      */
+    public function makePublicSet(): self
+    {
+        $this->setVisibility = 'public';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makeProtectedSet(): self
+    {
+        $this->setVisibility = 'protected';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function makePrivateSet(): self
+    {
+        $this->setVisibility = 'private';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function removeSetVisibility(): self
+    {
+        $this->setVisibility = '';
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
     public function isPromoted(): bool
     {
-        return '' !== $this->visibility || $this->isReadonly;
+        return '' !== $this->visibility || '' !== $this->setVisibility || $this->isReadonly;
     }
 }

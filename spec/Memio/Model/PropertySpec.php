@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace spec\Memio\Model;
 
 use Memio\Model\Attribute;
+use Memio\Model\Hook;
 use Memio\Model\Phpdoc\PropertyPhpdoc;
 use PhpSpec\ObjectBehavior;
 
@@ -97,5 +98,36 @@ class PropertySpec extends ObjectBehavior
         $this->isReadonly->shouldBe(true);
         $this->removeReadonly();
         $this->isReadonly->shouldBe(false);
+    }
+
+    function it_can_have_a_set_visibility(): void
+    {
+        $this->setVisibility->shouldBe('');
+        $this->makePublicSet();
+        $this->setVisibility->shouldBe('public');
+        $this->makeProtectedSet();
+        $this->setVisibility->shouldBe('protected');
+        $this->makePrivateSet();
+        $this->setVisibility->shouldBe('private');
+        $this->removeSetVisibility();
+        $this->setVisibility->shouldBe('');
+    }
+
+    function it_can_be_final(): void
+    {
+        $this->isFinal->shouldBe(false);
+        $this->makeFinal();
+        $this->isFinal->shouldBe(true);
+        $this->removeFinal();
+        $this->isFinal->shouldBe(false);
+    }
+
+    function it_can_have_hooks(): void
+    {
+        $hook = new Hook('get');
+
+        $this->hooks->shouldBe([]);
+        $this->addHook($hook);
+        $this->hooks->shouldBe([$hook]);
     }
 }

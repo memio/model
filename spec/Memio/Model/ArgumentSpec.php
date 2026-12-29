@@ -99,4 +99,24 @@ class ArgumentSpec extends ObjectBehavior
         $this->makeReadonly();
         $this->isPromoted()->shouldBe(true);
     }
+
+    function it_can_have_a_set_visibility(): void
+    {
+        $this->setVisibility->shouldBe('');
+        $this->makePublicSet();
+        $this->setVisibility->shouldBe('public');
+        $this->makeProtectedSet();
+        $this->setVisibility->shouldBe('protected');
+        $this->makePrivateSet();
+        $this->setVisibility->shouldBe('private');
+        $this->removeSetVisibility();
+        $this->setVisibility->shouldBe('');
+    }
+
+    function it_is_promoted_when_it_has_a_set_visibility(): void
+    {
+        $this->isPromoted()->shouldBe(false);
+        $this->makePrivateSet();
+        $this->isPromoted()->shouldBe(true);
+    }
 }

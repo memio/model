@@ -18,6 +18,7 @@ use Memio\Model\Constant;
 use Memio\Model\Contract;
 use Memio\Model\Method;
 use Memio\Model\Phpdoc\StructurePhpdoc;
+use Memio\Model\Property;
 use PhpSpec\ObjectBehavior;
 
 class ContractSpec extends ObjectBehavior
@@ -86,5 +87,14 @@ class ContractSpec extends ObjectBehavior
         $this->attributes->shouldBe([$attribute]);
         $this->removeAttributes();
         $this->attributes->shouldBe([]);
+    }
+
+    function it_can_have_properties(): void
+    {
+        $property = new Property('name');
+
+        $this->properties->shouldBe([]);
+        $this->addProperty($property);
+        $this->properties->shouldBe([$property]);
     }
 }

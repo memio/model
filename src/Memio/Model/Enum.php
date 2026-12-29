@@ -27,6 +27,8 @@ class Enum implements Structure
     public array $attributes = [];
     public ?Type $backingType = null;
     public array $contracts = [];
+    /** @var Mixin[] */
+    public array $mixins = [];
     /** @var EnumCase[] */
     public array $cases = [];
     public array $constants = [];
@@ -109,6 +111,16 @@ class Enum implements Structure
     public function removeBackingType(): self
     {
         $this->backingType = null;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function addMixin(Mixin $mixin): self
+    {
+        $this->mixins[] = $mixin;
 
         return $this;
     }

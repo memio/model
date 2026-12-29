@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 4.3.0: traits
+
+* added `Mixin`, which describes a trait
+* added `addMixin()` to `Objekt` and `Enum`
+
 ## 4.2.0: PHP 8.2 requirement, readonly classes and typed constants
 
 Dropped support for PHP <8.2

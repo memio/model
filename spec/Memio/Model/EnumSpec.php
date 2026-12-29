@@ -18,6 +18,7 @@ use Memio\Model\Constant;
 use Memio\Model\Contract;
 use Memio\Model\EnumCase;
 use Memio\Model\Method;
+use Memio\Model\Mixin;
 use Memio\Model\Phpdoc\StructurePhpdoc;
 use PhpSpec\ObjectBehavior;
 
@@ -103,5 +104,14 @@ class EnumSpec extends ObjectBehavior
         $this->attributes->shouldBe([$attribute]);
         $this->removeAttributes();
         $this->attributes->shouldBe([]);
+    }
+
+    function it_can_use_mixins(): void
+    {
+        $mixin = new Mixin('Vendor\Project\HasName');
+
+        $this->mixins->shouldBe([]);
+        $this->addMixin($mixin);
+        $this->mixins->shouldBe([$mixin]);
     }
 }

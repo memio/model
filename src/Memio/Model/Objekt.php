@@ -30,6 +30,8 @@ class Objekt implements Structure
     public ?Objekt $parent = null;
     public array $contracts = [];
     public array $attributes = [];
+    /** @var Mixin[] */
+    public array $mixins = [];
     public array $constants = [];
     public array $properties = [];
     public array $methods = [];
@@ -176,6 +178,16 @@ class Objekt implements Structure
     public function implement(Contract $contract): self
     {
         $this->contracts[] = $contract;
+
+        return $this;
+    }
+
+    /**
+     * @api
+     */
+    public function addMixin(Mixin $mixin): self
+    {
+        $this->mixins[] = $mixin;
 
         return $this;
     }
